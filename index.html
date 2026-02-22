@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Unit Converter</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Unit Converter</h1>
+  </header>
+
+  <main>
+    <nav class="category-nav" role="navigation" aria-label="Categories">
+      <!-- populated by JS -->
+    </nav>
+
+    <div class="search-bar">
+      <input id="search-input" type="search" placeholder="Search units…" autocomplete="off">
+    </div>
+
+    <div id="favorites-bar" class="favorites-bar" hidden></div>
+
+    <section class="converter-panel">
+      <div class="unit-group">
+        <input id="from-input" type="number" inputmode="decimal"
+               placeholder="0" autocomplete="off">
+        <select id="from-select" aria-label="From unit"></select>
+        <button id="fav-btn" type="button" aria-label="Save favorite" title="Save favorite">★</button>
+      </div>
+
+      <button id="swap-btn" class="swap-btn" type="button" aria-label="Swap units">⇄</button>
+
+      <div class="unit-group">
+        <output id="to-output" for="from-input">—</output>
+        <select id="to-select" aria-label="To unit"></select>
+        <button id="copy-btn" type="button" aria-label="Copy result" title="Copy result">⎘</button>
+      </div>
+
+      <div class="precision-row">
+        <span>Decimal places:</span>
+        <button class="prec-btn active" data-prec="2">2</button>
+        <button class="prec-btn" data-prec="4">4</button>
+        <button class="prec-btn" data-prec="6">6</button>
+        <button class="prec-btn" data-prec="10">10</button>
+        <label class="si-toggle" id="si-toggle" hidden>
+          <input type="checkbox" id="si-check" checked> SI (1 KB = 1000 B)
+        </label>
+      </div>
+    </section>
+
+    <details class="formula-panel" open>
+      <summary>Formula</summary>
+      <p id="formula-display"></p>
+    </details>
+
+    <section class="quick-ref">
+      <h2>Quick Reference</h2>
+      <ul id="quick-list" role="list"></ul>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
