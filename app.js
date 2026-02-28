@@ -1,7 +1,7 @@
 // ─── UNITS Object (verbatim from C-006 blueprint) ────────────
 const UNITS = {
   length: {
-    label: 'Length', icon: '↔', base: 'm',
+    label: 'Length', icon: '📏', base: 'm',
     quick: [
       '1 in = 2.54 cm', '1 ft = 30.48 cm', '1 yd = 91.44 cm',
       '1 mi = 1.609 km', '1 nmi = 1.852 km'
@@ -20,7 +20,7 @@ const UNITS = {
   },
 
   mass: {
-    label: 'Mass', icon: '⊖', base: 'g',
+    label: 'Mass', icon: '⚖️', base: 'g',
     quick: [
       '1 oz = 28.35 g', '1 lb = 453.6 g', '1 stone = 6.35 kg',
       '1 kg = 2.205 lb', '1 t = 1000 kg'
@@ -37,7 +37,7 @@ const UNITS = {
   },
 
   temperature: {
-    label: 'Temperature', icon: '∼', base: null,  // SPECIAL CASE
+    label: 'Temperature', icon: '🌡️', base: null,  // SPECIAL CASE
     quick: [
       '0°C = 32°F = 273.15 K', '100°C = 212°F = 373.15 K',
       '37°C = 98.6°F (body temp)', '20°C = 68°F (room temp)',
@@ -51,7 +51,7 @@ const UNITS = {
   },
 
   speed: {
-    label: 'Speed', icon: '→', base: 'ms',
+    label: 'Speed', icon: '💨', base: 'ms',
     quick: [
       '1 mph = 1.609 km/h', '1 knot = 1.852 km/h',
       '60 mph = 96.56 km/h', 'Mach 1 = 1235 km/h',
@@ -67,7 +67,7 @@ const UNITS = {
   },
 
   area: {
-    label: 'Area', icon: '▪', base: 'm2',
+    label: 'Area', icon: '⏺️', base: 'm2',
     quick: [
       '1 acre = 4047 m²', '1 ha = 10,000 m²', '1 km² = 100 ha',
       '1 ft² = 929 cm²', '1 mi² = 2.59 km²'
@@ -86,7 +86,7 @@ const UNITS = {
   },
 
   volume: {
-    label: 'Volume', icon: '◈', base: 'l',
+    label: 'Volume', icon: '🧃', base: 'l',
     quick: [
       '1 tsp = 4.93 ml', '1 tbsp = 14.79 ml', '1 cup = 236.6 ml',
       '1 US gal = 3.785 L', '1 UK gal = 4.546 L'
@@ -107,11 +107,13 @@ const UNITS = {
   },
 
   data: {
-    label: 'Data', icon: '▤', base: 'byte',
+    label: 'Data', icon: '💾', base: 'byte',
     // SPECIAL CASE: two factor sets — SI (1KB=1000) and binary (1KiB=1024)
     quick: [
-      '1 byte = 8 bits', '1 KB (SI) = 1,000 bytes', '1 KiB = 1,024 bytes',
-      '1 MB (SI) = 1,000,000 bytes', '1 GiB = 1,073,741,824 bytes'
+      '🔹 SI (Decimal): 1 KB = 1,000 bytes (marketing/networks)',
+      '🔹 Binary: 1 KiB = 1,024 bytes (storage devices)',
+      '1 byte = 8 bits', '1 GB (SI) = 1,000,000,000 bytes',
+      '1 GiB = 1,073,741,824 bytes (actual storage)'
     ],
     units: {
       bit:  { label: 'Bit',      sym: 'bit', si: 0.125,            bin: 0.125            },
@@ -125,7 +127,7 @@ const UNITS = {
   },
 
   angle: {
-    label: 'Angle', icon: '∠', base: 'deg',
+    label: 'Angle', icon: '📐', base: 'deg',
     quick: [
       '1 turn = 360°', '1 rad ≈ 57.296°', 'π rad = 180°',
       '1° = 60 arcmin', "1' = 60 arcsec"
@@ -142,7 +144,7 @@ const UNITS = {
   },
 
   pressure: {
-    label: 'Pressure', icon: '⊙', base: 'pa',
+    label: 'Pressure', icon: '💪', base: 'pa',
     quick: [
       '1 atm = 101,325 Pa', '1 bar = 100,000 Pa', '1 atm = 14.696 psi',
       'Tire: 30–35 psi', '1 mmHg = 133.32 Pa'
@@ -172,6 +174,23 @@ const UNITS = {
       hp:    { label: 'Horsepower', sym: 'hp',    factor: 745.7   },
       btu_h: { label: 'BTU/hour',   sym: 'BTU/h', factor: 0.29307 },
       cals:  { label: 'cal/second', sym: 'cal/s', factor: 4.184   }
+    }
+  },
+
+  atoms: {
+    label: 'Atoms/Moles', icon: '⚛️', base: 'atom',
+    quick: [
+      '1 mole = 6.022×10²³ atoms (Avogadro\'s number)',
+      '1 mole of carbon = 12 grams', '1 mole of oxygen = 32 grams',
+      '1 mole of hydrogen = 1 gram', '1 molecule contains multiple atoms'
+    ],
+    units: {
+      atom:  { label: 'Single Atom',     sym: 'atom',   factor: 1                    },
+      mole:  { label: 'Mole',            sym: 'mol',    factor: 602214076000000000  },
+      kmol:  { label: 'Kilomole',        sym: 'kmol',   factor: 602214076000000000000 },
+      mmol:  { label: 'Millimole',       sym: 'mmol',   factor: 602214076000000      },
+      umol:  { label: 'Micromole',       sym: 'μmol',   factor: 602214076000        },
+      nmol:  { label: 'Nanomole',        sym: 'nmol',   factor: 602214076          }
     }
   }
 };
@@ -243,11 +262,23 @@ function getFormula(fromKey, toKey, category) {
     return pairs[`${fromKey}→${toKey}`] || '';
   }
   if (category === 'data') {
-    const mode = state.siMode ? 'SI' : 'Binary';
+    const mode = state.siMode ? 'SI (base 1000)' : 'Binary (base 1024)';
     const f = UNITS.data.units[fromKey];
     const t = UNITS.data.units[toKey];
     const ratio = convertData(1, fromKey, toKey);
-    return `1 ${f.sym} (${mode}) = ${formatNumber(ratio, state.precision)} ${t.sym}`;
+    const explanation = state.siMode ? 
+      '✓ Marketing/Networks' : 
+      '✓ Storage devices';
+    return `1 ${f.sym} (${mode}) = ${formatNumber(ratio, state.precision)} ${t.sym} — ${explanation}`;
+  }
+  if (category === 'atoms') {
+    const f = UNITS.atoms.units[fromKey];
+    const t = UNITS.atoms.units[toKey];
+    const ratio = f.factor / t.factor;
+    if (fromKey === 'mole' || toKey === 'mole' || fromKey === 'kmol' || toKey === 'kmol') {
+      return `Avogadro's number: 1 mole = 6.022×10²³ atoms (multiply/divide as needed)`;
+    }
+    return `1 ${f.sym} = ${formatNumber(ratio, state.precision)} ${t.sym}`;
   }
   const cat = UNITS[category];
   if (!cat || !cat.units[fromKey] || !cat.units[toKey]) return '';
@@ -316,7 +347,9 @@ function render() {
 
   // Category nav
   const nav = document.querySelector('.category-nav');
-  nav.innerHTML = Object.entries(UNITS).map(([key, c]) => `
+  nav.innerHTML = Object.entries(UNITS)
+    .sort((a, b) => a[1].label.localeCompare(b[1].label))
+    .map(([key, c]) => `
     <button class="cat-btn${state.category === key ? ' active' : ''}" data-cat="${key}">
       <span class="cat-icon">${c.icon}</span>${c.label}
     </button>

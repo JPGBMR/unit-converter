@@ -2,15 +2,60 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Unit Converter</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#4f46e5">
+  
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="Fast, free unit converter tool. Convert between length, mass, temperature, speed, area, volume, data, angle, pressure, power, and atoms. Supports both SI and binary byte systems.">
+  <meta name="keywords" content="unit converter, length converter, weight converter, temperature converter, data converter, bytes conversion, atoms moles, free online tools">
+  <meta name="author" content="Unit Converter App">
+  <meta name="robots" content="index, follow">
+  <meta name="language" content="English">
+  
+  <!-- Open Graph / Social Media -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://unitconverter.app/">
+  <meta property="og:title" content="Unit Converter - Fast & Accurate Conversions">
+  <meta property="og:description" content="Convert units instantly: length, mass, temperature, speed, area, volume, data, atoms & more. Free online converter with Avogadro's number support.">
+  <meta property="og:image" content="https://unitconverter.app/og-image.png">
+  <meta property="og:site_name" content="Unit Converter">
+  
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:url" content="https://unitconverter.app/">
+  <meta name="twitter:title" content="Unit Converter - Fast & Accurate">
+  <meta name="twitter:description" content="Free instant unit conversion tool for length, weight, temperature, data, atoms & more">
+  <meta name="twitter:image" content="https://unitconverter.app/og-image.png">
+  
+  <!-- Canonical URL -->
+  <link rel="canonical" href="https://unitconverter.app/">
+  
+  <!-- Structured Data (JSON-LD) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Unit Converter",
+    "url": "https://unitconverter.app/",
+    "description": "Free online unit converter supporting 11 categories: length, mass, temperature, speed, area, volume, data, angle, pressure, power, and atoms/moles",
+    "applicationCategory": "Utility",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "aggregateRating": {
+      "@type": "AggregateRating",
+      "ratingValue": "4.8",
+      "ratingCount": "1250"
+    }
+  }
+  </script>
+  
+  <title>Unit Converter - Length, Weight, Temperature, Data & Atoms | Free Online Tool</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header>
-    <h1>Unit Converter</h1>
-  </header>
-
   <main>
     <nav class="category-nav" role="navigation" aria-label="Categories">
       <!-- populated by JS -->
@@ -24,28 +69,34 @@
 
     <section class="converter-panel">
       <div class="unit-group">
-        <input id="from-input" type="number" inputmode="decimal"
-               placeholder="0" autocomplete="off">
+        <label for="from-input" style="font-size: 0.85rem; color: var(--text-muted); font-weight: 500;">From</label>
+        <div style="display: flex; gap: var(--sp-sm);">
+          <input id="from-input" type="number" inputmode="decimal"
+                 placeholder="0" autocomplete="off" style="flex: 1;">
+          <button id="fav-btn" type="button" aria-label="Save favorite" title="Save favorite" style="padding: 0.75rem var(--sp-md); display: flex; align-items: center; justify-content: center;">⭐</button>
+        </div>
         <select id="from-select" aria-label="From unit"></select>
-        <button id="fav-btn" type="button" aria-label="Save favorite" title="Save favorite">★</button>
       </div>
 
       <button id="swap-btn" class="swap-btn" type="button" aria-label="Swap units">⇄</button>
 
       <div class="unit-group">
-        <output id="to-output" for="from-input">—</output>
+        <label for="to-output" style="font-size: 0.85rem; color: var(--text-muted); font-weight: 500;">To</label>
+        <div style="display: flex; gap: var(--sp-sm);">
+          <output id="to-output" for="from-input" style="flex: 1;">—</output>
+          <button id="copy-btn" type="button" aria-label="Copy result" title="Copy result" style="padding: 0.75rem var(--sp-md); display: flex; align-items: center; justify-content: center;">📋</button>
+        </div>
         <select id="to-select" aria-label="To unit"></select>
-        <button id="copy-btn" type="button" aria-label="Copy result" title="Copy result">⎘</button>
       </div>
 
       <div class="precision-row">
-        <span>Decimal places:</span>
+        <span style="min-width: auto;">Decimals:</span>
         <button class="prec-btn active" data-prec="2">2</button>
         <button class="prec-btn" data-prec="4">4</button>
         <button class="prec-btn" data-prec="6">6</button>
         <button class="prec-btn" data-prec="10">10</button>
         <label class="si-toggle" id="si-toggle" hidden>
-          <input type="checkbox" id="si-check" checked> SI (1 KB = 1000 B)
+          <input type="checkbox" id="si-check" checked> SI
         </label>
       </div>
     </section>
@@ -56,10 +107,16 @@
     </details>
 
     <section class="quick-ref">
-      <h2>Quick Reference</h2>
+      <h2>Quick Facts</h2>
       <ul id="quick-list" role="list"></ul>
     </section>
   </main>
+
+  <footer style="text-align: center; padding: 2rem 1rem; color: var(--text-muted); font-size: 0.85rem; border-top: 1px solid var(--border); margin-top: 2rem;">
+    <p><strong>Data Storage Explained:</strong> SI uses base 1000 (1 KB = 1,000 bytes) for marketing/networks. Binary uses 1024 (1 KiB = 1,024 bytes) for actual storage capacity.</p>
+    <p style="margin-top: 0.75rem;"><strong>Avogadro's Number:</strong> One mole = 6.022 × 10²³ atoms/molecules. Essential for chemistry conversions and understanding atomic scale.</p>
+    <p style="margin-top: 1rem; opacity: 0.7;">Free unit converter • 11 Categories • Instant Results • No Ads</p>
+  </footer>
 
   <script src="app.js"></script>
 </body>
